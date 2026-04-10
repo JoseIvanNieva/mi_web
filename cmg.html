@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cultura Matemática General — Plataforma Académica UP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="quiz.css"/>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-emblem">UP</div>
+      <div>
+        <div class="brand-title">Plataforma Académica</div>
+        <div class="brand-sub">Universidad Politécnica del Perú</div>
+      </div>
+    </div>
+    <a href="index.html" class="nav-back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+      Volver al inicio
+    </a>
+  </div>
+</header>
+
+<div class="global-prog-wrap"><div class="global-prog-fill" id="globalProg"></div></div>
+
+<div class="page-hero">
+  <p class="page-eyebrow">Curso 01 · Sesión 1</p>
+  <h1 class="page-title">Cultura Matemática <em>General</em></h1>
+  <p class="page-desc">Razonamiento lógico, series numéricas e inducción matemática. Reflexiona sobre el origen y la naturaleza de las matemáticas como disciplina humana.</p>
+</div>
+
+<div class="quiz-wrap">
+  <div class="quiz-shell">
+    <div class="quiz-header">
+      <div class="qh-left">
+        <div class="qh-eyebrow">Cuestionario interactivo · 5 preguntas</div>
+        <div class="qh-title">Razonamiento Lógico y Pensamiento Matemático</div>
+      </div>
+      <span class="score-badge" id="scoreBadge">0 / 0</span>
+    </div>
+    <div class="quiz-prog-wrap"><div class="quiz-prog-fill" id="quizProg"></div></div>
+
+    <div class="quiz-body">
+
+      <div class="intro-box"><strong>¿Cómo usar esta actividad?</strong> Lee cada caso con atención. En las preguntas de opción múltiple selecciona y confirma. En las abiertas, escribe tu razonamiento y recibirás retroalimentación automática de IA. Se evalúa tu <em>criterio</em>, no solo la respuesta correcta.</div>
+
+      <!-- ── PARTE I ── -->
+      <div class="section-label">
+        <div class="sl-num">I</div>
+        <div><div class="sl-title">Lógica y Razonamiento</div><div class="sl-sub">Opción múltiple · 3 preguntas</div></div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="q-text"><span class="q-num">01</span>Si todos los mamíferos son vertebrados, y todos los perros son mamíferos, ¿cuál de las siguientes conclusiones es lógicamente correcta?</div>
+        <div class="options" id="opts-q1">
+          <div class="option" onclick="sel('q1','A')"><span class="opt-letter">A</span>Todos los vertebrados son perros.</div>
+          <div class="option" onclick="sel('q1','B')"><span class="opt-letter">B</span>Todos los perros son vertebrados.</div>
+          <div class="option" onclick="sel('q1','C')"><span class="opt-letter">C</span>Ningún perro es vertebrado.</div>
+          <div class="option" onclick="sel('q1','D')"><span class="opt-letter">D</span>Algunos vertebrados no son mamíferos, por lo tanto algunos perros tampoco.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q1','B')" id="btn-q1">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="case-box"><div class="case-box-title">📊 Secuencia numérica</div>Observa la siguiente serie: <strong>2, 6, 18, 54, ___</strong></div>
+        <div class="q-text"><span class="q-num">02</span>¿Cuál es el siguiente número en la secuencia y cuál es la regla que la gobierna?</div>
+        <div class="options" id="opts-q2">
+          <div class="option" onclick="sel('q2','A')"><span class="opt-letter">A</span>108 — se suman 36 cada vez.</div>
+          <div class="option" onclick="sel('q2','B')"><span class="opt-letter">B</span>162 — cada término se multiplica por 3.</div>
+          <div class="option" onclick="sel('q2','C')"><span class="opt-letter">C</span>162 — se suman potencias de 2.</div>
+          <div class="option" onclick="sel('q2','D')"><span class="opt-letter">D</span>216 — cada término se eleva al cuadrado.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q2','B')" id="btn-q2">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="q-text"><span class="q-num">03</span>El "Principio de Inducción Matemática" sirve para demostrar que una proposición es verdadera para:</div>
+        <div class="options" id="opts-q3">
+          <div class="option" onclick="sel('q3','A')"><span class="opt-letter">A</span>Un número finito específico de casos.</div>
+          <div class="option" onclick="sel('q3','B')"><span class="opt-letter">B</span>Todos los números naturales, verificando el caso base y el paso inductivo.</div>
+          <div class="option" onclick="sel('q3','C')"><span class="opt-letter">C</span>Solo los números pares.</div>
+          <div class="option" onclick="sel('q3','D')"><span class="opt-letter">D</span>Cualquier conjunto de números reales.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q3','B')" id="btn-q3">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q3"></div>
+      </div>
+
+      <hr class="q-divider"/>
+
+      <!-- ── PARTE II ── -->
+      <div class="section-label">
+        <div class="sl-num">II</div>
+        <div><div class="sl-title">Reflexión y Argumentación</div><div class="sl-sub">Respuesta abierta con retroalimentación IA · 2 preguntas</div></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="card">
+        <span class="tag tag-open">Respuesta abierta</span>
+        <div class="q-text"><span class="q-num">04</span>Las matemáticas nacieron de necesidades prácticas como contar, medir y comerciar. ¿Consideras que las matemáticas son un <em>invento humano</em> o un <em>descubrimiento</em> de algo que ya existía? Argumenta tu posición con al menos dos razones.</div>
+        <textarea class="text-ans" id="ans-q4" placeholder="Reflexiona sobre el origen de las matemáticas y defiende tu postura con argumentos concretos..."></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="submitOpen('q4')" id="btn-q4">Enviar y recibir retroalimentación</button></div>
+        <div class="feedback-box" id="fb-q4"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="card">
+        <span class="tag tag-open">Respuesta abierta</span>
+        <div class="q-text"><span class="q-num">05</span>Muchas personas afirman: <em>"Nunca fui bueno para las matemáticas"</em>. Desde lo que has aprendido sobre cultura matemática, ¿qué le responderías? ¿Es la habilidad matemática innata o desarrollable?</div>
+        <textarea class="text-ans" id="ans-q5" placeholder="Piensa en qué factores culturales, educativos y personales influyen en la relación de las personas con las matemáticas..."></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="submitOpen('q5')" id="btn-q5">Enviar y recibir retroalimentación</button></div>
+        <div class="feedback-box" id="fb-q5"></div>
+      </div>
+
+      <div class="summary-card" id="summaryCard">
+        <h2>Actividad completada ✓</h2>
+        <div class="sum-score" id="sumScore">—</div>
+        <div class="sum-msg" id="sumMsg">—</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">Universidad <span>Politécnica</span> del Perú</div>
+  <p>Plataforma Académica Interactiva · GitHub Pages</p>
+</footer>
+
+<script>
+// ── CANVAS: Rotating geometric shapes (triangles, circles, polygons) ──
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,shapes;
+
+class Shape{
+  constructor(){this.reset(true)}
+  reset(init){
+    this.x=Math.random()*W; this.y=init?Math.random()*H:H+60;
+    this.type=Math.floor(Math.random()*4); // 0=tri,1=circle,2=square,3=hex
+    this.size=Math.random()*30+10;
+    this.rot=Math.random()*Math.PI*2;
+    this.rotV=(Math.random()-.5)*.008;
+    this.vx=(Math.random()-.5)*.25;
+    this.vy=-(Math.random()*.3+.08);
+    this.alpha=Math.random()*.12+.03;
+    this.stroke=Math.random()<.25?'#b01c2e':'rgba(255,255,255,0.6)';
+    this.filled=Math.random()<.15;
+  }
+  update(){this.x+=this.vx;this.y+=this.vy;this.rot+=this.rotV;if(this.y<-80||this.x<-80||this.x>W+80)this.reset(false)}
+  draw(){
+    ctx.save();ctx.translate(this.x,this.y);ctx.rotate(this.rot);
+    ctx.globalAlpha=this.alpha;ctx.strokeStyle=this.stroke;ctx.lineWidth=.8;
+    if(this.filled){ctx.fillStyle=this.stroke}
+    ctx.beginPath();
+    const s=this.size;
+    if(this.type===0){ctx.moveTo(0,-s);ctx.lineTo(s*.866,s*.5);ctx.lineTo(-s*.866,s*.5);ctx.closePath();}
+    else if(this.type===1){ctx.arc(0,0,s,0,Math.PI*2);}
+    else if(this.type===2){ctx.rect(-s/2,-s/2,s,s);}
+    else{for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.lineTo(Math.cos(a)*s,Math.sin(a)*s);}ctx.closePath();}
+    this.filled?ctx.fill():ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function init(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;shapes=Array.from({length:55},()=>new Shape())}
+function animate(){ctx.clearRect(0,0,W,H);shapes.forEach(s=>{s.update();s.draw()});requestAnimationFrame(animate)}
+window.addEventListener('resize',init);init();animate();
+
+// ── QUIZ STATE ──
+const state={sel:{},answered:new Set(),correct:0,total:0,totalQ:5};
+
+function updateUI(){
+  const pct=state.answered.size/state.totalQ*100;
+  document.getElementById('quizProg').style.width=pct+'%';
+  document.getElementById('globalProg').style.width=pct+'%';
+  document.getElementById('scoreBadge').textContent=state.correct+' / '+state.total;
+  if(state.answered.size===state.totalQ)showSummary();
+}
+
+function sel(qid,letter){
+  if(state.answered.has(qid))return;
+  state.sel[qid]=letter;
+  document.querySelectorAll(`#opts-${qid} .option`).forEach((el,i)=>{
+    el.classList.remove('selected');
+    if(['A','B','C','D'][i]===letter)el.classList.add('selected');
+  });
+}
+
+const EX={
+  q1:{c:"Exacto. Este es el silogismo clásico: perros ⊂ mamíferos ⊂ vertebrados, por lo tanto perros ⊂ vertebrados. La lógica deductiva nos permite alcanzar conclusiones ciertas a partir de premisas verdaderas. La opción A invierte incorrectamente la relación.",w:"Revisa la cadena lógica: perros ⊂ mamíferos ⊂ vertebrados. Por transitividad, todos los perros son vertebrados. La opción A invierte la relación (no todo vertebrado es perro), la C la niega directamente."},
+  q2:{c:"¡Correcto! Serie geométrica con razón 3: 2×3=6, 6×3=18, 18×3=54, 54×3=<strong>162</strong>. Las series geométricas son fundamentales en crecimiento exponencial, interés compuesto y muchos fenómenos naturales.",w:"Observa la operación entre términos consecutivos: 6÷2=3, 18÷6=3, 54÷18=3. La razón es constante e igual a 3 (serie geométrica). El siguiente término es 54×3=162."},
+  q3:{c:"¡Perfecto! La inducción matemática funciona en dos pasos: (1) caso base — verificar para n=1; (2) paso inductivo — asumir para n=k y demostrar para n=k+1. Juntos, garantizan la verdad para todos los naturales.",w:"La inducción matemática demuestra propiedades para <em>todos</em> los números naturales, no un subconjunto. Verificando solo dos condiciones (base e inducción) abarca infinitos casos. No se limita a pares ni a reales."}
+};
+
+function checkMC(qid,correct){
+  if(!state.sel[qid]){alert('Selecciona una opción primero.');return}
+  if(state.answered.has(qid))return;
+  state.answered.add(qid);state.total++;
+  const opts=document.querySelectorAll(`#opts-${qid} .option`);
+  const L=['A','B','C','D'];const ok=state.sel[qid]===correct;
+  opts.forEach((el,i)=>{el.style.cursor='default';if(L[i]===correct)el.classList.add('correct');else if(L[i]===state.sel[qid]&&!ok)el.classList.add('incorrect')});
+  if(ok)state.correct++;
+  const fb=document.getElementById('fb-'+qid);
+  const e=EX[qid]||{c:'Correcto.',w:'Incorrecto.'};
+  fb.className=`feedback-box show ${ok?'correct-fb':'incorrect-fb'}`;
+  fb.innerHTML=`<div class="fb-label">${ok?'✓ Correcto':'✗ No exactamente'}</div>${e[ok?'c':'w']}`;
+  document.getElementById('btn-'+qid).disabled=true;
+  updateUI();
+}
+
+const CTX={
+  q4:"El estudiante reflexiona sobre si las matemáticas son un invento (constructivismo) o un descubrimiento (platonismo). Evalúa la claridad de la postura y la solidez de los argumentos. No hay respuesta única correcta; se valora la coherencia argumentativa.",
+  q5:"El estudiante debe reflexionar sobre si las habilidades matemáticas son innatas o desarrollables. Evalúa si reconoce factores culturales, pedagógicos y sociales. Valora la apertura y el pensamiento crítico sobre el sistema educativo y las creencias limitantes."
+};
+
+async function submitOpen(qid){
+  const ans=document.getElementById('ans-'+qid).value.trim();
+  if(ans.length<30){alert('Por favor escribe una respuesta más completa.');return}
+  if(state.answered.has(qid))return;
+  state.answered.add(qid);state.total++;
+  document.getElementById('btn-'+qid).disabled=true;
+  const fb=document.getElementById('fb-'+qid);
+  fb.className='feedback-box show loading-fb';
+  fb.innerHTML='<div class="fb-label">Analizando tu respuesta...</div>Leyendo tu razonamiento, un momento...';
+
+  const sys=`Eres un docente universitario de "Cultura Matemática General" en la Universidad Politécnica del Perú. Evalúas respuestas de estudiantes de primer año buscando desarrollar pensamiento crítico, no memorización.\n\nContexto: ${CTX[qid]}\n\nTu retroalimentación debe:\n1. Reconocer los puntos acertados específicos.\n2. Señalar conceptos que podría profundizar.\n3. Agregar una reflexión que extienda su pensamiento.\n4. Ser cálida, motivadora y concreta. Máximo 160 palabras.\n5. En español, segunda persona. Sin bullet points. Prosa fluida.`;
+
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:[{role:"user",content:`Respuesta del estudiante: "${ans}"`}]})});
+    const data=await res.json();
+    const text=data.content?.map(b=>b.text||'').join('')||'No se pudo obtener retroalimentación.';
+    fb.className='feedback-box show open-fb';
+    fb.innerHTML=`<div class="fb-label">💬 Retroalimentación del docente</div>${text}`;
+    state.correct+=0.5;
+  }catch(e){
+    fb.className='feedback-box show open-fb';
+    fb.innerHTML=`<div class="fb-label">Retroalimentación</div>Tu respuesta fue registrada. Conversa con tu docente sobre los argumentos que presentaste.`;
+    state.correct+=0.5;
+  }
+  updateUI();
+}
+
+function showSummary(){
+  const pct=Math.round(state.correct/state.total*100);
+  document.getElementById('sumScore').textContent=state.correct+' / '+state.total;
+  const msgs=['Es un buen comienzo. Revisa el material y vuelve a intentar las preguntas donde tuviste dificultades.','Buen avance. Captas los conceptos centrales. Te invitamos a profundizar en los temas que te generaron dudas.','¡Excelente trabajo! Demuestras una comprensión sólida. Sigue aplicando este pensamiento crítico en tu carrera.'];
+  document.getElementById('sumMsg').textContent=msgs[pct>=80?2:pct>=60?1:0];
+  const c=document.getElementById('summaryCard');c.classList.add('show');
+  setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center'}),100);
+}
+</script>
+</body>
+</html>

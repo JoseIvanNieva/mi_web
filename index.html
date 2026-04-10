@@ -1,758 +1,302 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Actividad — Cultura Matemática 1</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Plataforma Académica — Universidad Politécnica del Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
-  :root {
-    --ink: #1a1714;
-    --paper: #f5f0e8;
-    --cream: #ede7d9;
-    --accent: #c0392b;
-    --accent2: #2c6e49;
-    --muted: #7a7065;
-    --rule: #cfc8bc;
-    --highlight: #f9e784;
-    --correct: #d4edda;
-    --incorrect: #f8d7da;
-    --pending: #fff3cd;
-  }
+:root{
+  --red:#b01c2e;--red-d:#8a1522;--red-gl:rgba(176,28,46,0.15);
+  --navy:#0d1117;--navy2:#161b27;--navy3:#1e2535;
+  --white:#ffffff;--off:#e8edf5;--muted:#8892a4;--rule:rgba(255,255,255,0.08);
+  --font-d:'Playfair Display',Georgia,serif;
+  --font-b:'IBM Plex Sans',sans-serif;
+  --font-m:'IBM Plex Mono',monospace;
+  --nav-h:70px;--tr:.3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-b);color:var(--off);background:var(--navy);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+ul{list-style:none}a{text-decoration:none;color:inherit}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* CANVAS */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
-    min-height: 100vh;
-  }
+/* NAV */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);background:rgba(13,17,23,0.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--rule)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.brand-emblem{width:38px;height:38px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:.9rem;color:var(--white);border-radius:3px;flex-shrink:0}
+.brand-text .brand-title{font-family:var(--font-d);font-size:1rem;font-weight:600;color:var(--white);line-height:1.2}
+.brand-text .brand-sub{font-family:var(--font-m);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.nav-list{display:flex;align-items:center;gap:.2rem}
+.nav-link{font-size:.82rem;font-weight:500;color:var(--muted);padding:.4rem .9rem;border-radius:4px;border:1px solid transparent;transition:color var(--tr),border-color var(--tr),background var(--tr)}
+.nav-link:hover{color:var(--white);border-color:var(--rule);background:rgba(255,255,255,0.05)}
+.nav-cta{background:var(--red);color:var(--white)!important;border-color:var(--red)!important;font-family:var(--font-m);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.nav-cta:hover{background:var(--red-d)!important;border-color:var(--red-d)!important}
+.menu-toggle{display:none;flex-direction:column;gap:5px;width:36px;height:36px;background:none;border:none;cursor:pointer;padding:4px}
+.menu-toggle span{display:block;height:2px;background:var(--white);border-radius:2px;transition:var(--tr)}
 
-  /* Noise texture overlay */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 0;
-    opacity: 0.5;
-  }
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h)+2rem) 2rem 4rem}
+.hero-label{font-family:var(--font-m);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-title{font-family:var(--font-d);font-size:clamp(2.8rem,6vw,5rem);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-title em{font-style:italic;color:var(--red)}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:540px;margin:0 auto 3rem;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-scroll{font-family:var(--font-m);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeUp .8s 1s forwards}
+.hero-scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--red),transparent);animation:pulse 2s infinite}
 
-  .wrapper {
-    position: relative; z-index: 1;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 60px 24px 100px;
-  }
+/* COURSES SECTION */
+.section-wrap{position:relative;z-index:1;padding:6rem 2rem}
+.section-wrap .inner{max-width:1100px;margin:0 auto}
+.section-heading{text-align:center;margin-bottom:4rem}
+.section-heading .eyebrow{font-family:var(--font-m);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem}
+.section-heading h2{font-family:var(--font-d);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--white);line-height:1.25}
+.section-heading p{font-size:.97rem;color:var(--muted);max-width:500px;margin:.75rem auto 0}
 
-  /* HEADER */
-  .header {
-    border-bottom: 3px double var(--rule);
-    padding-bottom: 32px;
-    margin-bottom: 48px;
-  }
-  .header-eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 5vw, 44px);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--ink);
-    margin-bottom: 12px;
-  }
-  .header h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  .header-sub {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 300;
-  }
+/* COURSE CARDS */
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.course-card{position:relative;background:var(--navy2);border:1px solid var(--rule);border-radius:12px;overflow:hidden;transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);animation:fadeUp .7s both}
+.course-card:nth-child(1){animation-delay:.1s}
+.course-card:nth-child(2){animation-delay:.25s}
+.course-card:nth-child(3){animation-delay:.4s}
+.course-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 0 1px var(--red);border-color:var(--red)}
+.card-accent{height:4px;background:linear-gradient(90deg,var(--red),#e05060)}
+.card-body{padding:2rem 1.75rem}
+.card-num{font-family:var(--font-d);font-size:4rem;font-weight:700;line-height:1;color:rgba(255,255,255,0.06);position:absolute;top:1.25rem;right:1.5rem;user-select:none}
+.card-badge{font-family:var(--font-m);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);background:var(--red-gl);border:1px solid rgba(176,28,46,.3);padding:.2rem .7rem;border-radius:20px;display:inline-block;margin-bottom:1rem}
+.card-title{font-family:var(--font-d);font-size:1.25rem;font-weight:700;color:var(--white);line-height:1.3;margin-bottom:.75rem}
+.card-desc{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.75rem}
+.card-meta{display:flex;align-items:center;gap:.5rem;font-family:var(--font-m);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.card-meta-dot{width:5px;height:5px;border-radius:50%;background:var(--red)}
+.card-link{display:inline-flex;align-items:center;gap:.6rem;background:var(--red);color:var(--white);font-family:var(--font-m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.65rem 1.25rem;border-radius:4px;transition:background var(--tr),gap var(--tr)}
+.card-link:hover{background:var(--red-d);gap:.9rem}
+.card-link svg{width:14px;height:14px;flex-shrink:0}
 
-  /* INTRO BOX */
-  .intro-box {
-    background: var(--cream);
-    border-left: 4px solid var(--accent);
-    padding: 20px 24px;
-    margin-bottom: 52px;
-    font-size: 15px;
-    font-style: italic;
-    color: #3a342c;
-  }
-  .intro-box strong { font-style: normal; font-weight: 500; }
+/* DIVIDER */
+.divider{width:1px;height:80px;background:linear-gradient(to bottom,transparent,var(--rule),transparent);margin:0 auto}
 
-  /* SECTION TITLE */
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 28px;
-  }
-  .section-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 48px;
-    font-weight: 700;
-    color: var(--rule);
-    line-height: 1;
-    flex-shrink: 0;
-  }
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .section-subtitle {
-    font-size: 13px;
-    color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
-    letter-spacing: 0.05em;
-  }
+/* INFO STRIP */
+.info-strip{position:relative;z-index:1;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:2rem;background:var(--navy2)}
+.info-strip-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:4rem;flex-wrap:wrap}
+.info-item{text-align:center}
+.info-num{font-family:var(--font-d);font-size:2.4rem;font-weight:700;color:var(--red);line-height:1}
+.info-label{font-family:var(--font-m);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
 
-  /* CARDS */
-  .card {
-    background: white;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    padding: 28px 32px;
-    margin-bottom: 24px;
-    position: relative;
-    transition: box-shadow 0.2s;
-  }
-  .card:hover { box-shadow: 4px 4px 0 var(--rule); }
+/* FOOTER */
+.site-footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:2rem;text-align:center;background:var(--navy)}
+.footer-logo{font-family:var(--font-d);font-size:.95rem;color:var(--white);margin-bottom:.3rem}
+.footer-logo span{color:var(--red)}
+.site-footer p{font-family:var(--font-m);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-  .question-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    margin-bottom: 18px;
-    line-height: 1.5;
-    color: var(--ink);
-  }
-  .question-text .q-num {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 2px 7px;
-    margin-right: 8px;
-    font-weight: 500;
-    vertical-align: middle;
-    letter-spacing: 0.05em;
-  }
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
 
-  /* OPTIONS */
-  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-  .option {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 16px;
-    border: 1px solid var(--rule);
-    cursor: pointer;
-    transition: all 0.15s;
-    font-size: 15px;
-    background: var(--paper);
-    border-radius: 1px;
-    user-select: none;
-  }
-  .option:hover { border-color: var(--ink); background: var(--cream); }
-  .option.selected { border-color: var(--ink); background: var(--cream); font-weight: 500; }
-  .option.correct { background: var(--correct); border-color: var(--accent2); }
-  .option.incorrect { background: var(--incorrect); border-color: var(--accent); }
-  .option-letter {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--muted);
-  }
-  .option.selected .option-letter,
-  .option.correct .option-letter { color: var(--ink); }
-
-  /* TEXTAREA */
-  .text-answer {
-    width: 100%;
-    min-height: 100px;
-    padding: 14px 16px;
-    border: 1px solid var(--rule);
-    background: var(--paper);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
-    resize: vertical;
-    color: var(--ink);
-    transition: border-color 0.15s;
-    border-radius: 1px;
-    margin-bottom: 12px;
-  }
-  .text-answer:focus { outline: none; border-color: var(--ink); }
-  .text-answer::placeholder { color: #b0a898; font-style: italic; }
-
-  /* BUTTONS */
-  .btn {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 10px 20px;
-    cursor: pointer;
-    border: none;
-    transition: all 0.15s;
-    font-weight: 500;
-  }
-  .btn-primary {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .btn-primary:hover { background: #2c2520; transform: translateY(-1px); }
-  .btn-primary:disabled { background: var(--rule); color: var(--muted); cursor: not-allowed; transform: none; }
-  .btn-outline {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-  }
-  .btn-outline:hover { border-color: var(--ink); color: var(--ink); }
-
-  /* FEEDBACK */
-  .feedback-box {
-    margin-top: 16px;
-    padding: 16px 20px;
-    border-radius: 1px;
-    font-size: 14px;
-    line-height: 1.6;
-    display: none;
-    animation: fadeIn 0.3s ease;
-  }
-  .feedback-box.show { display: block; }
-  .feedback-box.correct-fb { background: var(--correct); border-left: 3px solid var(--accent2); }
-  .feedback-box.incorrect-fb { background: var(--incorrect); border-left: 3px solid var(--accent); }
-  .feedback-box.open-fb { background: var(--cream); border-left: 3px solid #8a7a6a; }
-  .feedback-box.loading-fb { background: var(--pending); border-left: 3px solid #f0ad4e; font-style: italic; }
-
-  .feedback-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 500;
-    margin-bottom: 6px;
-  }
-  .feedback-box.correct-fb .feedback-label { color: var(--accent2); }
-  .feedback-box.incorrect-fb .feedback-label { color: var(--accent); }
-  .feedback-box.open-fb .feedback-label { color: #8a7a6a; }
-
-  /* DATA CASE BOX */
-  .case-box {
-    background: var(--cream);
-    border: 1px solid var(--rule);
-    padding: 20px 24px;
-    margin-bottom: 20px;
-    font-size: 14px;
-  }
-  .case-box-title {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-  .case-box table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-    margin-top: 10px;
-  }
-  .case-box th {
-    text-align: left;
-    padding: 6px 10px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-  }
-  .case-box td {
-    padding: 7px 10px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .case-box tr:last-child td { border-bottom: none; }
-  .case-box tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
-
-  .highlight-text {
-    background: var(--highlight);
-    padding: 1px 4px;
-    font-weight: 500;
-  }
-
-  /* PROGRESS */
-  .progress-bar-wrap {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--rule);
-    z-index: 100;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--accent);
-    transition: width 0.4s ease;
-  }
-
-  /* SCORE */
-  .score-badge {
-    position: fixed;
-    top: 16px; right: 20px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 6px 14px;
-    z-index: 101;
-    letter-spacing: 0.08em;
-  }
-
-  .section-divider {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 52px 0;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .tag {
-    display: inline-block;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border: 1px solid;
-    margin-bottom: 14px;
-    border-radius: 1px;
-  }
-  .tag-mc { border-color: #8a7a6a; color: #8a7a6a; }
-  .tag-open { border-color: var(--accent2); color: var(--accent2); }
-  .tag-calc { border-color: #1a5276; color: #1a5276; }
-
-  .btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-
-  /* FINAL SUMMARY */
-  .summary-card {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 40px;
-    text-align: center;
-    display: none;
-    animation: fadeIn 0.5s ease;
-  }
-  .summary-card.show { display: block; }
-  .summary-card h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    margin-bottom: 12px;
-  }
-  .summary-score {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 52px;
-    font-weight: 500;
-    color: var(--highlight);
-    margin: 16px 0;
-  }
-  .summary-msg { font-size: 15px; color: #ccc; max-width: 480px; margin: 0 auto; }
+/* RESPONSIVE */
+@media(max-width:900px){.courses-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .menu-toggle{display:flex}
+  .navbar{position:relative}
+  .nav-list{position:absolute;top:var(--nav-h);right:0;left:0;background:rgba(13,17,23,.97);border-bottom:1px solid var(--rule);flex-direction:column;align-items:stretch;padding:.5rem;gap:.25rem;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all var(--tr)}
+  .nav-list.open{opacity:1;visibility:visible;transform:translateY(0)}
+  .nav-link{padding:.75rem 1rem}
+  .info-strip-inner{gap:2rem}
+}
 </style>
 </head>
 <body>
 
-<div class="progress-bar-wrap">
-  <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+<canvas id="bg-canvas"></canvas>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-emblem">UP</div>
+      <div class="brand-text">
+        <div class="brand-title">Plataforma Académica</div>
+        <div class="brand-sub">Universidad Politécnica del Perú</div>
+      </div>
+    </div>
+    <nav class="navbar">
+      <ul class="nav-list" id="navList">
+        <li><a href="cmg.html" class="nav-link">Cultura Mat. General</a></li>
+        <li><a href="cm1.html" class="nav-link">Cultura Matemática I</a></li>
+        <li><a href="cc1.html" class="nav-link">Cultura Científica I</a></li>
+        <li><a href="#cursos" class="nav-link nav-cta">Ver cursos</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-label">Universidad Politécnica del Perú · 2025</p>
+  <h1 class="hero-title">Aprende con<br><em>criterio</em> y rigor</h1>
+  <p class="hero-sub">Plataforma de actividades interactivas con retroalimentación de inteligencia artificial para los cursos de Cultura Matemática y Científica.</p>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Explorar cursos</span>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="info-strip-inner">
+    <div class="info-item"><div class="info-num">3</div><div class="info-label">Cursos disponibles</div></div>
+    <div class="info-item"><div class="info-num">16</div><div class="info-label">Actividades interactivas</div></div>
+    <div class="info-item"><div class="info-num">IA</div><div class="info-label">Retroalimentación automática</div></div>
+    <div class="info-item"><div class="info-num">∞</div><div class="info-label">Intentos permitidos</div></div>
+  </div>
 </div>
-<div class="score-badge" id="scoreBadge">0 / 0</div>
 
-<div class="wrapper">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-eyebrow">Cultura Matemática 1 · Sesión 1 · Iván Nieva</div>
-    <h1>Los números no<br><em>hablan solos</em></h1>
-    <div class="header-sub">Actividad de análisis e interpretación de datos · 8 consignas</div>
-  </div>
-
-  <div class="intro-box">
-    <strong>¿Cómo usar esta actividad?</strong> Leé cada caso con atención antes de responder. En las preguntas de opción múltiple, seleccioná la respuesta y confirmá. En las preguntas abiertas, escribí tu razonamiento y recibirás retroalimentación automática. No hay trampa: lo que se evalúa es tu <em>criterio</em>, no solo el número correcto.
-  </div>
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- PARTE 1: OPCIÓN MÚLTIPLE -->
-  <!-- ══════════════════════════════════════════ -->
-
-  <div class="section-label">
-    <div class="section-number">I</div>
-    <div>
-      <div class="section-title">Interpretación de datos</div>
-      <div class="section-subtitle">Opción múltiple · 4 preguntas</div>
-    </div>
-  </div>
-
-  <!-- Q1 -->
-  <div class="card" id="card-q1">
-    <div class="tag tag-mc">Opción múltiple</div>
-    <div class="question-text">
-      <span class="q-num">01</span>
-      Un titular dice: <em>"Los salarios subieron un 40% este año"</em>. Pero la inflación anual fue del 55%. ¿Cuál es la interpretación más correcta?
-    </div>
-    <div class="options" id="opts-q1">
-      <div class="option" onclick="selectOption('q1','A')"><span class="option-letter">A</span> Los trabajadores ganan más dinero, por lo que están mejor.</div>
-      <div class="option" onclick="selectOption('q1','B')"><span class="option-letter">B</span> Los trabajadores ganan más dinero nominal, pero su poder de compra bajó.</div>
-      <div class="option" onclick="selectOption('q1','C')"><span class="option-letter">C</span> El titular es falso porque la inflación fue mayor.</div>
-      <div class="option" onclick="selectOption('q1','D')"><span class="option-letter">D</span> No se puede saber nada sin conocer los salarios exactos.</div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="checkMC('q1','B')" id="btn-q1">Confirmar respuesta</button>
-    </div>
-    <div class="feedback-box" id="fb-q1"></div>
-  </div>
-
-  <!-- Q2 -->
-  <div class="card" id="card-q2">
-    <div class="tag tag-mc">Opción múltiple</div>
-    <div class="question-text">
-      <span class="q-num">02</span>
-      Una empresa anuncia: <em>"Redujimos nuestros accidentes laborales en un 50%"</em>. El año anterior habían tenido 2 accidentes. ¿Qué conclusión es más razonable?
-    </div>
-    <div class="options" id="opts-q2">
-      <div class="option" onclick="selectOption('q2','A')"><span class="option-letter">A</span> Es un logro enorme: reducir a la mitad siempre es significativo.</div>
-      <div class="option" onclick="selectOption('q2','B')"><span class="option-letter">B</span> Pasaron de 2 a 1 accidente. El porcentaje impresiona más de lo que el cambio real justifica.</div>
-      <div class="option" onclick="selectOption('q2','C')"><span class="option-letter">C</span> El dato es falso, no se puede reducir accidentes al 50%.</div>
-      <div class="option" onclick="selectOption('q2','D')"><span class="option-letter">D</span> El porcentaje es suficiente para evaluar la mejora sin más contexto.</div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="checkMC('q2','B')" id="btn-q2">Confirmar respuesta</button>
-    </div>
-    <div class="feedback-box" id="fb-q2"></div>
-  </div>
-
-  <!-- Q3 -->
-  <div class="card" id="card-q3">
-    <div class="tag tag-mc">Opción múltiple</div>
-
-    <div class="case-box">
-      <div class="case-box-title">📊 Datos del caso</div>
-      Un producto costaba <strong>S/ 100</strong> en enero.<br>
-      En febrero subió un <strong>20%</strong> → nuevo precio: <strong>S/ 120</strong>.<br>
-      En marzo bajó un <strong>20%</strong> → nuevo precio: <strong>S/ ?</strong>
+<section class="section-wrap" id="cursos">
+  <div class="inner">
+    <div class="section-heading">
+      <p class="eyebrow">Oferta académica</p>
+      <h2>Selecciona tu curso</h2>
+      <p>Cada curso cuenta con cuestionarios de opción múltiple y preguntas abiertas evaluadas por IA.</p>
     </div>
 
-    <div class="question-text">
-      <span class="q-num">03</span>
-      ¿Cuál es el precio final del producto en marzo? ¿Y qué nos enseña este caso?
-    </div>
-    <div class="options" id="opts-q3">
-      <div class="option" onclick="selectOption('q3','A')"><span class="option-letter">A</span> S/ 100. Subir y bajar el mismo porcentaje siempre vuelve al precio original.</div>
-      <div class="option" onclick="selectOption('q3','B')"><span class="option-letter">B</span> S/ 96. Los porcentajes no se aplican sobre la misma base, por eso el resultado no es el mismo.</div>
-      <div class="option" onclick="selectOption('q3','C')"><span class="option-letter">C</span> S/ 104. Primero se suma 20 y luego se resta 20, da 104.</div>
-      <div class="option" onclick="selectOption('q3','D')"><span class="option-letter">D</span> S/ 110. Al promediar los porcentajes queda un 10% neto positivo.</div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="checkMC('q3','B')" id="btn-q3">Confirmar respuesta</button>
-    </div>
-    <div class="feedback-box" id="fb-q3"></div>
-  </div>
+    <div class="courses-grid">
+      <!-- Card 1 -->
+      <div class="course-card">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-num">01</div>
+          <span class="card-badge">Curso 01</span>
+          <h3 class="card-title">Cultura Matemática General</h3>
+          <p class="card-desc">Explora las matemáticas como disciplina humana, histórica y cultural. Desarrolla razonamiento lógico, comprensión de series y pensamiento crítico aplicado.</p>
+          <div class="card-meta"><span class="card-meta-dot"></span>5 actividades · Opción múltiple + Abierta</div>
+          <a href="cmg.html" class="card-link">Ir al curso <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
 
-  <!-- Q4 -->
-  <div class="card" id="card-q4">
-    <div class="tag tag-mc">Opción múltiple</div>
+      <!-- Card 2 -->
+      <div class="course-card">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-num">02</div>
+          <span class="card-badge">Curso 02</span>
+          <h3 class="card-title">Cultura Matemática I</h3>
+          <p class="card-desc">Aprende a leer datos en contexto: porcentajes engañosos, promedios distorsionados, valor nominal vs. real. Los números no hablan solos.</p>
+          <div class="card-meta"><span class="card-meta-dot"></span>6 actividades · Opción múltiple + Abierta</div>
+          <a href="cm1.html" class="card-link">Ir al curso <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
 
-    <div class="case-box">
-      <div class="case-box-title">📊 Salarios en la empresa "Alfa S.A."</div>
-      <table>
-        <tr><th>Empleado</th><th>Salario mensual</th></tr>
-        <tr><td>8 operarios</td><td>S/ 1.200 c/u</td></tr>
-        <tr><td>1 supervisor</td><td>S/ 3.000</td></tr>
-        <tr><td>1 gerente general</td><td>S/ 41.600</td></tr>
-      </table>
-      <br>
-      <strong>Salario promedio:</strong> <span class="highlight-text">S/ 5.200</span>
-    </div>
-
-    <div class="question-text">
-      <span class="q-num">04</span>
-      El gerente de RRHH publica: <em>"El salario promedio en Alfa S.A. es de S/ 5.200"</em>. ¿Cuál es el problema con esa afirmación?
-    </div>
-    <div class="options" id="opts-q4">
-      <div class="option" onclick="selectOption('q4','A')"><span class="option-letter">A</span> El cálculo es incorrecto, el promedio da otro número.</div>
-      <div class="option" onclick="selectOption('q4','B')"><span class="option-letter">B</span> El dato es correcto pero el promedio está distorsionado por el salario del gerente. La mediana (S/ 1.200) representa mejor la realidad de los trabajadores.</div>
-      <div class="option" onclick="selectOption('q4','C')"><span class="option-letter">C</span> No hay ningún problema. El promedio siempre es la mejor medida.</div>
-      <div class="option" onclick="selectOption('q4','D')"><span class="option-letter">D</span> El problema es que faltan datos de otros meses del año.</div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="checkMC('q4','B')" id="btn-q4">Confirmar respuesta</button>
-    </div>
-    <div class="feedback-box" id="fb-q4"></div>
-  </div>
-
-  <hr class="section-divider">
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- PARTE 2: PREGUNTAS ABIERTAS CON IA -->
-  <!-- ══════════════════════════════════════════ -->
-
-  <div class="section-label">
-    <div class="section-number">II</div>
-    <div>
-      <div class="section-title">Análisis y argumentación</div>
-      <div class="section-subtitle">Respuesta abierta con retroalimentación · 4 preguntas</div>
+      <!-- Card 3 -->
+      <div class="course-card">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-num">03</div>
+          <span class="card-badge">Curso 03</span>
+          <h3 class="card-title">Cultura Científica I</h3>
+          <p class="card-desc">Comprende el método científico, la falsabilidad, las revoluciones de paradigma y cómo distinguir ciencia de pseudociencia en el mundo actual.</p>
+          <div class="card-meta"><span class="card-meta-dot"></span>5 actividades · Opción múltiple + Abierta</div>
+          <a href="cc1.html" class="card-link">Ir al curso <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <!-- Q5 -->
-  <div class="card">
-    <div class="tag tag-open">Respuesta abierta</div>
-    <div class="question-text">
-      <span class="q-num">05</span>
-      Martín ve un cartel: <em>"¡20% de descuento!"</em>. Pero recuerda que la semana pasada el producto subió un 25%. ¿Está pagando más o menos que hace dos semanas? Explicá con tus propias palabras qué está pasando y por qué los porcentajes pueden ser engañosos.
-    </div>
-    <textarea class="text-answer" id="ans-q5" placeholder="Escribí tu análisis aquí. Pensá en el precio base de cada operación..."></textarea>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="submitOpen('q5')" id="btn-q5">Enviar y recibir devolución</button>
-    </div>
-    <div class="feedback-box" id="fb-q5"></div>
-  </div>
-
-  <!-- Q6 -->
-  <div class="card">
-    <div class="tag tag-open">Respuesta abierta</div>
-    <div class="question-text">
-      <span class="q-num">06</span>
-      Dos candidatos presentan el mismo informe económico:
-      <br><br>
-      — Candidato A dice: <em>"La pobreza bajó un 15% este año."</em><br>
-      — Candidato B dice: <em>"Todavía hay 850.000 personas en situación de pobreza."</em>
-      <br><br>
-      ¿Pueden ambos estar usando el mismo dato verdadero? ¿Qué nos dice esto sobre cómo se comunican los números en política?
-    </div>
-    <textarea class="text-answer" id="ans-q6" placeholder="Reflexioná sobre cómo el mismo número puede contar historias diferentes según cómo se lo presente..."></textarea>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="submitOpen('q6')" id="btn-q6">Enviar y recibir devolución</button>
-    </div>
-    <div class="feedback-box" id="fb-q6"></div>
-  </div>
-
-  <!-- Q7 -->
-  <div class="card">
-    <div class="tag tag-open">Respuesta abierta</div>
-
-    <div class="case-box">
-      <div class="case-box-title">📊 Caso: temperatura promedio</div>
-      Una ciudad registró estas temperaturas diarias durante una semana:<br><br>
-      Lunes 8°, Martes 9°, Miércoles 10°, Jueves 11°, Viernes 35°, Sábado 12°, Domingo 11°<br><br>
-      <strong>Temperatura promedio de la semana: 13,7°C</strong>
-    </div>
-
-    <div class="question-text">
-      <span class="q-num">07</span>
-      ¿El promedio de 13,7°C representa bien el clima de esa semana? ¿Qué dato puntual distorsiona el promedio? ¿Qué otra medida usarías y por qué? Relacioná tu respuesta con el ejemplo del guion sobre el salario promedio de la empresa.
-    </div>
-    <textarea class="text-answer" id="ans-q7" placeholder="Pensá en qué pasa cuando un valor extremo 'contamina' el promedio..."></textarea>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="submitOpen('q7')" id="btn-q7">Enviar y recibir devolución</button>
-    </div>
-    <div class="feedback-box" id="fb-q7"></div>
-  </div>
-
-  <!-- Q8 -->
-  <div class="card">
-    <div class="tag tag-open">Respuesta abierta</div>
-    <div class="question-text">
-      <span class="q-num">08</span>
-      En el guion se dice: <em>"decidir con números no es solo sumar y restar. Es elegir qué números mirar, cuáles ignorar, qué historia contar con ellos."</em>
-      <br><br>
-      Buscá un ejemplo de tu vida cotidiana (puede ser una oferta, un dato en redes sociales, una noticia, algo en tu trabajo o estudio) donde hayas visto que un número fue presentado de forma que podría confundir. Describí el caso y explicá qué información faltaba para entenderlo mejor.
-    </div>
-    <textarea class="text-answer" id="ans-q8" placeholder="Usá un ejemplo real o cercano. No hay respuesta incorrecta si el razonamiento es sólido..."></textarea>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="submitOpen('q8')" id="btn-q8">Enviar y recibir devolución</button>
-    </div>
-    <div class="feedback-box" id="fb-q8"></div>
-  </div>
-
-  <!-- SUMMARY -->
-  <div class="summary-card" id="summaryCard">
-    <h2>Actividad completada</h2>
-    <div class="summary-score" id="summaryScore">—</div>
-    <div class="summary-msg" id="summaryMsg">—</div>
-  </div>
-
-</div>
+<footer class="site-footer">
+  <div class="footer-logo">Universidad <span>Politécnica</span> del Perú</div>
+  <p>Plataforma Académica Interactiva · GitHub Pages</p>
+</footer>
 
 <script>
-// ─── STATE ───────────────────────────────────────────────────────────────────
-const state = {
-  selected: {},
-  answered: new Set(),
-  scores: { correct: 0, total: 0 },
-  totalQ: 8
-};
+// ── CANVAS: Floating math symbols + geometric grid ──────────
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles, lines;
 
-// ─── PROGRESS ────────────────────────────────────────────────────────────────
-function updateProgress() {
-  const pct = (state.answered.size / state.totalQ) * 100;
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('scoreBadge').textContent =
-    `${state.scores.correct} / ${state.scores.total}`;
-  if (state.answered.size === state.totalQ) showSummary();
-}
+const SYMBOLS = ['∑','∫','π','√','∞','∂','Δ','λ','α','β','γ','φ','θ','∈','∀','∃','≠','≤','≥','⊂','⊃','∩','∪','⊕','×','÷','±','∝','∇','℃','℉','①','②','③'];
+const NUMS = ['0','1','2','3','4','5','6','7','8','9'];
 
-// ─── OPTION SELECTION ────────────────────────────────────────────────────────
-function selectOption(qid, letter) {
-  if (state.answered.has(qid)) return;
-  state.selected[qid] = letter;
-  document.querySelectorAll(`#opts-${qid} .option`).forEach((el, i) => {
-    el.classList.remove('selected');
-    if (['A','B','C','D'][i] === letter) el.classList.add('selected');
-  });
-}
-
-// ─── CHECK MULTIPLE CHOICE ───────────────────────────────────────────────────
-const mcExplanations = {
-  q1: {
-    correct: "Exacto. Un aumento del 40% con inflación del 55% significa que el salario <strong>real</strong> cayó aproximadamente un 15%. El dinero nominal creció, pero compra menos bienes. Esta diferencia entre valor nominal y valor real es fundamental en economía.",
-    wrong: "Repensalo. El titular dice la verdad: los salarios subieron en términos numéricos. Pero si los precios subieron más (55% > 40%), el poder de compra de esos salarios <em>bajó</em>. Un número aislado no alcanza: hay que compararlo con el contexto."
-  },
-  q2: {
-    correct: "Muy bien. Este caso ilustra el peligro de los porcentajes sobre bases pequeñas. Pasar de 2 a 1 accidente es un 50%, pero en términos absolutos es solo 1 caso menos. Si hubieran pasado de 200 a 100, sería el mismo porcentaje pero un cambio muchísimo más significativo. El denominador siempre importa.",
-    wrong: "Revisá el caso. El año anterior tuvieron 2 accidentes. El 50% de 2 es 1. Pasaron de 2 a 1. Matemáticamente correcto, pero ¿es un logro enorme? El porcentaje suena impresionante, pero el cambio real es mínimo. Cuando la base es muy pequeña, los porcentajes pueden exagerar."
-  },
-  q3: {
-    correct: "¡Correcto! S/ 120 × 0,80 = S/ 96. El truco está en que el 20% de bajada se aplica sobre S/ 120, no sobre S/ 100. Los porcentajes no son simétricos: subir un 20% y bajar un 20% no te devuelve al mismo punto. Esto explica por qué el titular '20% de descuento' después de una suba del 25% no es un regalo.",
-    wrong: "Intentalo de nuevo. Hay un error conceptual frecuente aquí: la bajada del 20% no se aplica sobre S/ 100 (el precio original), sino sobre S/ 120 (el precio después de la suba). 120 × 0,80 = 96. Los porcentajes de subida y bajada no se cancelan entre sí si la base cambia."
-  },
-  q4: {
-    correct: "Perfecto. Este es exactamente el ejemplo del guion: el promedio es matemáticamente correcto (verificalo: (8×1.200 + 3.000 + 41.600) ÷ 10 = 52.000 ÷ 10 = 5.200). Pero el valor extremo del gerente 'arrastra' el promedio muy por encima de lo que gana el 90% de los empleados. La mediana (el valor central) sería S/ 1.200, mucho más representativa.",
-    wrong: "Revisá la lógica. El cálculo del promedio es correcto. El problema no es matemático sino de <em>representatividad</em>: cuando hay valores muy extremos (como el salario del gerente), el promedio puede ser un número que casi nadie gana. Para distribuciones desiguales, la mediana suele ser más honesta."
+class Particle {
+  constructor(){this.reset(true)}
+  reset(init){
+    this.x = Math.random()*W;
+    this.y = init ? Math.random()*H : H+30;
+    this.vx = (Math.random()-.5)*.3;
+    this.vy = -(Math.random()*.4+.1);
+    this.alpha = Math.random()*.18+.04;
+    this.size = Math.random()*14+8;
+    this.sym = Math.random()<.6 ? SYMBOLS[Math.floor(Math.random()*SYMBOLS.length)] : NUMS[Math.floor(Math.random()*NUMS.length)];
+    this.rot = Math.random()*Math.PI*2;
+    this.rotV = (Math.random()-.5)*.005;
+    this.color = Math.random()<.2 ? '#b01c2e' : '#ffffff';
   }
-};
-
-function checkMC(qid, correctAnswer) {
-  const selected = state.selected[qid];
-  if (!selected) { alert('Seleccioná una opción primero.'); return; }
-  if (state.answered.has(qid)) return;
-
-  state.answered.add(qid);
-  state.scores.total++;
-
-  const opts = document.querySelectorAll(`#opts-${qid} .option`);
-  const letters = ['A','B','C','D'];
-  const isCorrect = selected === correctAnswer;
-
-  opts.forEach((el, i) => {
-    el.style.cursor = 'default';
-    if (letters[i] === correctAnswer) el.classList.add('correct');
-    else if (letters[i] === selected && !isCorrect) el.classList.add('incorrect');
-  });
-
-  if (isCorrect) state.scores.correct++;
-
-  const fb = document.getElementById(`fb-${qid}`);
-  fb.className = `feedback-box show ${isCorrect ? 'correct-fb' : 'incorrect-fb'}`;
-  fb.innerHTML = `
-    <div class="feedback-label">${isCorrect ? '✓ Correcto' : '✗ No exactamente'}</div>
-    ${mcExplanations[qid][isCorrect ? 'correct' : 'wrong']}
-  `;
-
-  document.getElementById(`btn-${qid}`).disabled = true;
-  updateProgress();
-}
-
-// ─── OPEN QUESTIONS ───────────────────────────────────────────────────────────
-const openContext = {
-  q5: "La pregunta es sobre Martín, quien ve un descuento del 20% luego de que el precio subió un 25%. El alumno debe entender que: si el precio era 100, subió a 125 (×1.25), y luego bajó 20% → 125×0.80=100. Espera justo al precio original, no abajo. Entonces técnicamente no perdió ni ganó respecto al precio original, pero tampoco ahorró nada. La clave conceptual es que los porcentajes se aplican sobre bases distintas.",
-  q6: "Ambos candidatos pueden usar el mismo dato real: si había 1.000.000 de pobres y bajó un 15%, ahora hay 850.000. Candidato A enfatiza el cambio relativo (15% de mejora). Candidato B enfatiza el estado absoluto (850.000 personas). El alumno debe reflexionar sobre cómo la elección de qué número comunicar cambia la percepción política, sin que ninguno mienta.",
-  q7: "La temperatura del viernes (35°) es un valor atípico (outlier) que sube el promedio de 13.7°C cuando el resto de los días rondan 10°C. La mediana sería 11°C, mucho más representativa. El alumno debe conectar esto con el ejemplo del gerente del guion: en ambos casos un valor extremo distorsiona el promedio.",
-  q8: "El alumno debe traer un ejemplo propio de su vida cotidiana donde un número fue presentado de forma parcial o engañosa. Evaluar la creatividad y pertinencia del ejemplo, y si identifica correctamente qué información faltaba para una lectura más completa."
-};
-
-async function submitOpen(qid) {
-  const answer = document.getElementById(`ans-${qid}`).value.trim();
-  if (answer.length < 30) { alert('Por favor escribí una respuesta más completa (al menos un párrafo corto).'); return; }
-  if (state.answered.has(qid)) return;
-
-  state.answered.add(qid);
-  state.scores.total++;
-
-  const btn = document.getElementById(`btn-${qid}`);
-  btn.disabled = true;
-
-  const fb = document.getElementById(`fb-${qid}`);
-  fb.className = 'feedback-box show loading-fb';
-  fb.innerHTML = '<div class="feedback-label">Analizando tu respuesta...</div>Estoy leyendo tu razonamiento, un momento...';
-
-  const systemPrompt = `Sos un docente de matemática universitaria, experto en pensamiento crítico y alfabetización matemática. Evaluás respuestas de estudiantes de primer año de la materia "Cultura Matemática 1" del profesor Iván Nieva. El curso busca que los alumnos entiendan la matemática como lenguaje para interpretar la realidad, no como cálculo mecánico.
-
-Contexto de la pregunta: ${openContext[qid]}
-
-Tu devolución debe:
-1. Empezar reconociendo los puntos acertados de la respuesta del alumno (sé específico con lo que dijo).
-2. Identificar conceptos que podría profundizar o ajustar.
-3. Ofrecer una reflexión adicional que extienda su pensamiento.
-4. Ser cálida, motivadora y concreta. Máximo 150 palabras.
-5. Responder en español, en segunda persona ("tu análisis", "identificaste", etc.).
-6. NO usar bullet points. Redactá en prosa fluida, como lo haría un profesor en clase.`;
-
-  try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: [{ role: "user", content: `Respuesta del alumno a la pregunta ${qid}: "${answer}"` }]
-      })
-    });
-
-    const data = await response.json();
-    const text = data.content?.map(b => b.text || '').join('') || 'No se pudo obtener devolución.';
-
-    fb.className = 'feedback-box show open-fb';
-    fb.innerHTML = `<div class="feedback-label">💬 Devolución del docente</div>${text}`;
-    state.scores.correct += 0.5; // partial credit for open questions
-  } catch (e) {
-    fb.className = 'feedback-box show open-fb';
-    fb.innerHTML = `<div class="feedback-label">Devolución</div>Tu respuesta fue registrada. Revisá con tu docente los conceptos clave: base de cálculo, valor nominal vs. real, mediana vs. promedio, y representatividad de los datos.`;
-    state.scores.correct += 0.5;
+  update(){
+    this.x+=this.vx; this.y+=this.vy; this.rot+=this.rotV;
+    if(this.y<-40||this.x<-40||this.x>W+40) this.reset(false);
   }
-
-  updateProgress();
+  draw(){
+    ctx.save();
+    ctx.translate(this.x,this.y);
+    ctx.rotate(this.rot);
+    ctx.globalAlpha=this.alpha;
+    ctx.fillStyle=this.color;
+    ctx.font=`${this.size}px 'IBM Plex Mono',monospace`;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(this.sym,0,0);
+    ctx.restore();
+  }
 }
 
-// ─── SUMMARY ─────────────────────────────────────────────────────────────────
-function showSummary() {
-  const card = document.getElementById('summaryCard');
-  const pct = Math.round((state.scores.correct / state.scores.total) * 100);
-  document.getElementById('summaryScore').textContent = `${state.scores.correct} / ${state.scores.total}`;
-  let msg = '';
-  if (pct >= 80) msg = "Excelente trabajo. Mostrás una comprensión sólida de cómo los números necesitan contexto para hablar. Seguí aplicando este criterio crítico.";
-  else if (pct >= 60) msg = "Buen avance. Captás los conceptos centrales. Te invitamos a releer los casos donde tuviste dudas y pensar en ejemplos propios.";
-  else msg = "Es un buen comienzo. La alfabetización matemática se construye con práctica. Repasá el material de la Sesión 1 y volvé a intentar los casos que te costaron.";
-  document.getElementById('summaryMsg').textContent = msg;
-  card.classList.add('show');
-  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+class GridLine {
+  constructor(isH){
+    this.isH=isH;
+    this.pos=isH?Math.random()*H:Math.random()*W;
+    this.alpha=Math.random()*.06+.02;
+    this.speed=(Math.random()*.3+.1)*(Math.random()<.5?1:-1);
+  }
+  update(){
+    this.pos+=this.speed;
+    if(this.isH){if(this.pos>H) this.pos=0; if(this.pos<0) this.pos=H;}
+    else{if(this.pos>W) this.pos=0; if(this.pos<0) this.pos=W;}
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha=this.alpha;
+    ctx.strokeStyle='#b01c2e';
+    ctx.lineWidth=.5;
+    ctx.beginPath();
+    if(this.isH){ctx.moveTo(0,this.pos);ctx.lineTo(W,this.pos);}
+    else{ctx.moveTo(this.pos,0);ctx.lineTo(this.pos,H);}
+    ctx.stroke();
+    ctx.restore();
+  }
 }
+
+function init(){
+  W=canvas.width=window.innerWidth;
+  H=canvas.height=window.innerHeight;
+  particles=Array.from({length:60},()=>new Particle());
+  lines=[...Array.from({length:8},()=>new GridLine(true)),...Array.from({length:8},()=>new GridLine(false))];
+}
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  lines.forEach(l=>{l.update();l.draw();});
+  particles.forEach(p=>{p.update();p.draw();});
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize',()=>{init()});
+init(); animate();
+
+// Mobile menu
+const toggle=document.getElementById('menuToggle');
+const nl=document.getElementById('navList');
+toggle.addEventListener('click',()=>nl.classList.toggle('open'));
 </script>
 </body>
 </html>

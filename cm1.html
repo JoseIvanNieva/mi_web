@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cultura Matemática I — Plataforma Académica UP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="quiz.css"/>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-emblem">UP</div>
+      <div>
+        <div class="brand-title">Plataforma Académica</div>
+        <div class="brand-sub">Universidad Politécnica del Perú</div>
+      </div>
+    </div>
+    <a href="index.html" class="nav-back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+      Volver al inicio
+    </a>
+  </div>
+</header>
+
+<div class="global-prog-wrap"><div class="global-prog-fill" id="globalProg"></div></div>
+
+<div class="page-hero">
+  <p class="page-eyebrow">Curso 02 · Sesión 1</p>
+  <h1 class="page-title">Los números no <em>hablan solos</em></h1>
+  <p class="page-desc">Porcentajes, promedios y datos en contexto. Aprende a interpretar cifras con criterio y a no dejarte engañar por estadísticas aisladas.</p>
+</div>
+
+<div class="quiz-wrap">
+  <div class="quiz-shell">
+    <div class="quiz-header">
+      <div class="qh-left">
+        <div class="qh-eyebrow">Cuestionario interactivo · 6 preguntas</div>
+        <div class="qh-title">Cultura Matemática I — Interpretación de datos</div>
+      </div>
+      <span class="score-badge" id="scoreBadge">0 / 0</span>
+    </div>
+    <div class="quiz-prog-wrap"><div class="quiz-prog-fill" id="quizProg"></div></div>
+
+    <div class="quiz-body">
+
+      <div class="intro-box"><strong>¿Cómo usar esta actividad?</strong> Lee cada caso con atención antes de responder. En las preguntas de opción múltiple, selecciona la respuesta y confirma. En las preguntas abiertas, escribe tu razonamiento y recibirás retroalimentación automática. Lo que se evalúa es tu <em>criterio</em>, no solo el número correcto.</div>
+
+      <!-- ── PARTE I ── -->
+      <div class="section-label">
+        <div class="sl-num">I</div>
+        <div><div class="sl-title">Interpretación de datos</div><div class="sl-sub">Opción múltiple · 4 preguntas</div></div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="q-text"><span class="q-num">01</span>Un titular dice: <em>"Los salarios subieron un 40% este año"</em>. Pero la inflación anual fue del 55%. ¿Cuál es la interpretación más correcta?</div>
+        <div class="options" id="opts-q1">
+          <div class="option" onclick="sel('q1','A')"><span class="opt-letter">A</span>Los trabajadores ganan más dinero, por lo que están mejor.</div>
+          <div class="option" onclick="sel('q1','B')"><span class="opt-letter">B</span>Los trabajadores ganan más dinero nominal, pero su poder de compra bajó.</div>
+          <div class="option" onclick="sel('q1','C')"><span class="opt-letter">C</span>El titular es falso porque la inflación fue mayor.</div>
+          <div class="option" onclick="sel('q1','D')"><span class="opt-letter">D</span>No se puede saber nada sin conocer los salarios exactos.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q1','B')" id="btn-q1">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="q-text"><span class="q-num">02</span>Una empresa anuncia: <em>"Redujimos nuestros accidentes laborales en un 50%"</em>. El año anterior habían tenido 2 accidentes. ¿Qué conclusión es más razonable?</div>
+        <div class="options" id="opts-q2">
+          <div class="option" onclick="sel('q2','A')"><span class="opt-letter">A</span>Es un logro enorme: reducir a la mitad siempre es significativo.</div>
+          <div class="option" onclick="sel('q2','B')"><span class="opt-letter">B</span>Pasaron de 2 a 1 accidente. El porcentaje impresiona más de lo que el cambio real justifica.</div>
+          <div class="option" onclick="sel('q2','C')"><span class="opt-letter">C</span>El dato es falso, no se puede reducir accidentes al 50%.</div>
+          <div class="option" onclick="sel('q2','D')"><span class="opt-letter">D</span>El porcentaje es suficiente para evaluar la mejora sin más contexto.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q2','B')" id="btn-q2">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="case-box">
+          <div class="case-box-title">📊 Datos del caso</div>
+          Un producto costaba <strong>S/ 100</strong> en enero.<br>
+          En febrero subió un <strong>20%</strong> → nuevo precio: <strong>S/ 120</strong>.<br>
+          En marzo bajó un <strong>20%</strong> → nuevo precio: <strong>S/ ?</strong>
+        </div>
+        <div class="q-text"><span class="q-num">03</span>¿Cuál es el precio final del producto en marzo? ¿Y qué nos enseña este caso?</div>
+        <div class="options" id="opts-q3">
+          <div class="option" onclick="sel('q3','A')"><span class="opt-letter">A</span>S/ 100. Subir y bajar el mismo porcentaje siempre vuelve al precio original.</div>
+          <div class="option" onclick="sel('q3','B')"><span class="opt-letter">B</span>S/ 96. Los porcentajes no se aplican sobre la misma base, por eso el resultado no es el mismo.</div>
+          <div class="option" onclick="sel('q3','C')"><span class="opt-letter">C</span>S/ 104. Primero se suma 20 y luego se resta 20, da 104.</div>
+          <div class="option" onclick="sel('q3','D')"><span class="opt-letter">D</span>S/ 110. Al promediar los porcentajes queda un 10% neto positivo.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q3','B')" id="btn-q3">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q3"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="case-box">
+          <div class="case-box-title">📊 Salarios en la empresa "Alfa S.A."</div>
+          <table>
+            <tr><th>Empleado</th><th>Salario mensual</th></tr>
+            <tr><td>8 operarios</td><td>S/ 1,200 c/u</td></tr>
+            <tr><td>1 supervisor</td><td>S/ 3,000</td></tr>
+            <tr><td>1 gerente general</td><td>S/ 41,600</td></tr>
+          </table>
+          <br><strong>Salario promedio:</strong> <span class="hl">S/ 5,200</span>
+        </div>
+        <div class="q-text"><span class="q-num">04</span>El gerente de RRHH publica: <em>"El salario promedio en Alfa S.A. es de S/ 5,200"</em>. ¿Cuál es el problema con esa afirmación?</div>
+        <div class="options" id="opts-q4">
+          <div class="option" onclick="sel('q4','A')"><span class="opt-letter">A</span>El cálculo es incorrecto, el promedio da otro número.</div>
+          <div class="option" onclick="sel('q4','B')"><span class="opt-letter">B</span>El dato es correcto pero el promedio está distorsionado por el salario del gerente. La mediana (S/ 1,200) representa mejor la realidad.</div>
+          <div class="option" onclick="sel('q4','C')"><span class="opt-letter">C</span>No hay ningún problema. El promedio siempre es la mejor medida.</div>
+          <div class="option" onclick="sel('q4','D')"><span class="opt-letter">D</span>El problema es que faltan datos de otros meses del año.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q4','B')" id="btn-q4">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q4"></div>
+      </div>
+
+      <hr class="q-divider"/>
+
+      <!-- ── PARTE II ── -->
+      <div class="section-label">
+        <div class="sl-num">II</div>
+        <div><div class="sl-title">Análisis y argumentación</div><div class="sl-sub">Respuesta abierta con retroalimentación IA · 2 preguntas</div></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="card">
+        <span class="tag tag-open">Respuesta abierta</span>
+        <div class="q-text"><span class="q-num">05</span>Martín ve un cartel: <em>"¡20% de descuento!"</em>. Pero recuerda que la semana pasada el producto subió un 25%. ¿Está pagando más o menos que hace dos semanas? Explica con tus propias palabras qué está pasando y por qué los porcentajes pueden ser engañosos.</div>
+        <textarea class="text-ans" id="ans-q5" placeholder="Escribe tu análisis aquí. Piensa en el precio base de cada operación..."></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="submitOpen('q5')" id="btn-q5">Enviar y recibir retroalimentación</button></div>
+        <div class="feedback-box" id="fb-q5"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="card">
+        <span class="tag tag-open">Respuesta abierta</span>
+        <div class="q-text"><span class="q-num">06</span>Dos candidatos presentan el mismo informe económico:<br><br>— Candidato A: <em>"La pobreza bajó un 15% este año."</em><br>— Candidato B: <em>"Todavía hay 850,000 personas en situación de pobreza."</em><br><br>¿Pueden ambos estar usando el mismo dato verdadero? ¿Qué nos dice esto sobre cómo se comunican los números en política?</div>
+        <textarea class="text-ans" id="ans-q6" placeholder="Reflexiona sobre cómo el mismo número puede contar historias diferentes según cómo se lo presente..."></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="submitOpen('q6')" id="btn-q6">Enviar y recibir retroalimentación</button></div>
+        <div class="feedback-box" id="fb-q6"></div>
+      </div>
+
+      <div class="summary-card" id="summaryCard">
+        <h2>Actividad completada ✓</h2>
+        <div class="sum-score" id="sumScore">—</div>
+        <div class="sum-msg" id="sumMsg">—</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">Universidad <span>Politécnica</span> del Perú</div>
+  <p>Plataforma Académica Interactiva · GitHub Pages</p>
+</footer>
+
+<script>
+// ── CANVAS: Flowing numbers wave ──────────────────────────
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,cols;
+const CHARS='0123456789∑∫π√∞∂Δ%÷×=+−≠<>≤≥'.split('');
+const REDS=[true,false,false,false,false,false,false,false];
+
+class Col{
+  constructor(x){
+    this.x=x;this.y=Math.random()*-500;
+    this.speed=Math.random()*.6+.2;
+    this.chars=Array.from({length:Math.floor(Math.random()*18+6)},()=>CHARS[Math.floor(Math.random()*CHARS.length)]);
+    this.alpha=Math.random()*.08+.03;
+    this.red=Math.random()<.1;
+    this.size=Math.floor(Math.random()*4+10);
+    this.spacing=this.size+4;
+  }
+  update(){
+    this.y+=this.speed;
+    if(this.y>H+this.chars.length*this.spacing){this.y=-this.chars.length*this.spacing;this.speed=Math.random()*.6+.2}
+    if(Math.random()<.03)this.chars[Math.floor(Math.random()*this.chars.length)]=CHARS[Math.floor(Math.random()*CHARS.length)];
+  }
+  draw(){
+    this.chars.forEach((c,i)=>{
+      const cy=this.y+i*this.spacing;
+      if(cy<-20||cy>H+20)return;
+      const fade=1-Math.abs(cy-H/2)/(H/2);
+      ctx.save();ctx.globalAlpha=this.alpha*Math.max(.1,fade);
+      ctx.fillStyle=this.red?'#b01c2e':'#ffffff';
+      ctx.font=`${this.size}px 'IBM Plex Mono',monospace`;
+      ctx.textAlign='center';ctx.fillText(c,this.x,cy);
+      ctx.restore();
+    });
+  }
+}
+
+function init(){
+  W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;
+  const colW=22;const count=Math.ceil(W/colW);
+  cols=Array.from({length:count},(_,i)=>new Col(i*colW+colW/2));
+}
+function animate(){ctx.clearRect(0,0,W,H);cols.forEach(c=>{c.update();c.draw()});requestAnimationFrame(animate)}
+window.addEventListener('resize',init);init();animate();
+
+// ── QUIZ STATE ──
+const state={sel:{},answered:new Set(),correct:0,total:0,totalQ:6};
+
+function updateUI(){
+  const pct=state.answered.size/state.totalQ*100;
+  document.getElementById('quizProg').style.width=pct+'%';
+  document.getElementById('globalProg').style.width=pct+'%';
+  document.getElementById('scoreBadge').textContent=state.correct+' / '+state.total;
+  if(state.answered.size===state.totalQ)showSummary();
+}
+
+function sel(qid,letter){
+  if(state.answered.has(qid))return;
+  state.sel[qid]=letter;
+  document.querySelectorAll(`#opts-${qid} .option`).forEach((el,i)=>{el.classList.remove('selected');if(['A','B','C','D'][i]===letter)el.classList.add('selected')});
+}
+
+const EX={
+  q1:{c:"Exacto. Un aumento del 40% con inflación del 55% significa que el salario <strong>real</strong> cayó ~15%. El dinero nominal creció, pero compra menos bienes. Esta diferencia entre valor nominal y real es fundamental en economía.",w:"El titular no miente: los salarios subieron numéricamente. Pero si los precios subieron más (55%>40%), el poder de compra bajó. Un número aislado no alcanza: hay que compararlo con el contexto."},
+  q2:{c:"Muy bien. Pasar de 2 a 1 accidente es un 50%, pero en términos absolutos es solo 1 caso menos. Cuando la base es muy pequeña, los porcentajes pueden exagerar enormemente el cambio.",w:"El año anterior tuvieron 2 accidentes. El 50% de 2 es 1. Matemáticamente correcto, pero el cambio real es mínimo. Base pequeña → porcentajes que engañan."},
+  q3:{c:"¡Correcto! S/ 120 × 0.80 = <strong>S/ 96</strong>. El 20% de bajada se aplica sobre S/ 120, no sobre S/ 100. Los porcentajes no son simétricos: subir y bajar el mismo porcentaje no te devuelve al punto de partida.",w:"La bajada del 20% se aplica sobre S/ 120 (precio después de la suba), no sobre S/ 100. 120×0.80=96. Los porcentajes de suba y baja no se cancelan si la base cambia."},
+  q4:{c:"Perfecto. El promedio es matemáticamente correcto, pero el salario extremo del gerente 'arrastra' el promedio muy por encima de lo que gana el 90% de los empleados. La mediana (S/ 1,200) es mucho más representativa.",w:"El cálculo del promedio es correcto. El problema es de <em>representatividad</em>: con valores extremos, el promedio puede ser un número que casi nadie gana. La mediana es más honesta en distribuciones desiguales."}
+};
+
+function checkMC(qid,correct){
+  if(!state.sel[qid]){alert('Selecciona una opción primero.');return}
+  if(state.answered.has(qid))return;
+  state.answered.add(qid);state.total++;
+  const opts=document.querySelectorAll(`#opts-${qid} .option`);
+  const L=['A','B','C','D'];const ok=state.sel[qid]===correct;
+  opts.forEach((el,i)=>{el.style.cursor='default';if(L[i]===correct)el.classList.add('correct');else if(L[i]===state.sel[qid]&&!ok)el.classList.add('incorrect')});
+  if(ok)state.correct++;
+  const fb=document.getElementById('fb-'+qid);
+  const e=EX[qid]||{c:'Correcto.',w:'Incorrecto.'};
+  fb.className=`feedback-box show ${ok?'correct-fb':'incorrect-fb'}`;
+  fb.innerHTML=`<div class="fb-label">${ok?'✓ Correcto':'✗ No exactamente'}</div>${e[ok?'c':'w']}`;
+  document.getElementById('btn-'+qid).disabled=true;updateUI();
+}
+
+const CTX={
+  q5:"El precio original era 100. Subió 25%→125. Luego bajó 20% sobre 125→100. Volvió exactamente al precio original. La clave: los porcentajes se aplican sobre bases distintas. El 20% de descuento no compensa exactamente el 25% de suba.",
+  q6:"Ambos usan el mismo dato: si había ~1,000,000 pobres y bajó 15%, ahora hay 850,000. El Candidato A enfatiza el cambio relativo; el B el estado absoluto. Ninguno miente. La elección de qué número comunicar cambia la percepción política sin falsear la realidad."
+};
+
+async function submitOpen(qid){
+  const ans=document.getElementById('ans-'+qid).value.trim();
+  if(ans.length<30){alert('Por favor escribe una respuesta más completa.');return}
+  if(state.answered.has(qid))return;
+  state.answered.add(qid);state.total++;
+  document.getElementById('btn-'+qid).disabled=true;
+  const fb=document.getElementById('fb-'+qid);
+  fb.className='feedback-box show loading-fb';
+  fb.innerHTML='<div class="fb-label">Analizando tu respuesta...</div>Leyendo tu razonamiento, un momento...';
+
+  const sys=`Eres un docente universitario de "Cultura Matemática I" en la Universidad Politécnica del Perú. Evalúas respuestas de primer año buscando desarrollar pensamiento crítico sobre los datos.\n\nContexto: ${CTX[qid]}\n\nTu retroalimentación debe:\n1. Reconocer los puntos acertados específicos.\n2. Señalar conceptos que podría profundizar.\n3. Agregar una reflexión que extienda su pensamiento.\n4. Ser cálida, motivadora y concreta. Máximo 160 palabras.\n5. En español, segunda persona. Sin bullet points. Prosa fluida.`;
+
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:[{role:"user",content:`Respuesta del estudiante: "${ans}"`}]})});
+    const data=await res.json();
+    const text=data.content?.map(b=>b.text||'').join('')||'No se pudo obtener retroalimentación.';
+    fb.className='feedback-box show open-fb';
+    fb.innerHTML=`<div class="fb-label">💬 Retroalimentación del docente</div>${text}`;
+    state.correct+=0.5;
+  }catch(e){
+    fb.className='feedback-box show open-fb';
+    fb.innerHTML=`<div class="fb-label">Retroalimentación</div>Tu respuesta fue registrada. Conversa con tu docente sobre los conceptos clave.`;
+    state.correct+=0.5;
+  }
+  updateUI();
+}
+
+function showSummary(){
+  const pct=Math.round(state.correct/state.total*100);
+  document.getElementById('sumScore').textContent=state.correct+' / '+state.total;
+  const msgs=['Es un buen comienzo. Revisa el material y vuelve a intentar las preguntas donde tuviste dificultades.','Buen avance. Captas los conceptos centrales. Profundiza en los casos que te generaron dudas.','¡Excelente! Demuestras un sólido criterio para interpretar datos. Sigue aplicando este análisis en tu vida cotidiana.'];
+  document.getElementById('sumMsg').textContent=msgs[pct>=80?2:pct>=60?1:0];
+  const c=document.getElementById('summaryCard');c.classList.add('show');
+  setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center'}),100);
+}
+</script>
+</body>
+</html>

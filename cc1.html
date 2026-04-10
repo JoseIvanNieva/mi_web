@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cultura Científica I — Plataforma Académica UP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="quiz.css"/>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-emblem">UP</div>
+      <div>
+        <div class="brand-title">Plataforma Académica</div>
+        <div class="brand-sub">Universidad Politécnica del Perú</div>
+      </div>
+    </div>
+    <a href="index.html" class="nav-back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+      Volver al inicio
+    </a>
+  </div>
+</header>
+
+<div class="global-prog-wrap"><div class="global-prog-fill" id="globalProg"></div></div>
+
+<div class="page-hero">
+  <p class="page-eyebrow">Curso 03 · Sesión 1</p>
+  <h1 class="page-title">El método <em>científico</em><br>y el conocimiento</h1>
+  <p class="page-desc">Falsabilidad, revoluciones científicas y pensamiento crítico. Aprende a distinguir ciencia de pseudociencia y a ubicar el conocimiento en su contexto histórico.</p>
+</div>
+
+<div class="quiz-wrap">
+  <div class="quiz-shell">
+    <div class="quiz-header">
+      <div class="qh-left">
+        <div class="qh-eyebrow">Cuestionario interactivo · 5 preguntas</div>
+        <div class="qh-title">Cultura Científica I — Método y paradigma</div>
+      </div>
+      <span class="score-badge" id="scoreBadge">0 / 0</span>
+    </div>
+    <div class="quiz-prog-wrap"><div class="quiz-prog-fill" id="quizProg"></div></div>
+
+    <div class="quiz-body">
+
+      <div class="intro-box"><strong>¿Cómo usar esta actividad?</strong> Lee cada situación con cuidado. En las preguntas de opción múltiple selecciona y confirma tu respuesta. En las abiertas, desarrolla tu argumento y recibirás retroalimentación de IA. Se valora el razonamiento y la profundidad, no la memorización.</div>
+
+      <!-- ── PARTE I ── -->
+      <div class="section-label">
+        <div class="sl-num">I</div>
+        <div><div class="sl-title">Fundamentos del método científico</div><div class="sl-sub">Opción múltiple · 3 preguntas</div></div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="q-text"><span class="q-num">01</span>Un investigador observa que las plantas expuestas a música clásica crecen más rápido. Antes de concluir que la música causa ese efecto, ¿qué paso del método científico es indispensable?</div>
+        <div class="options" id="opts-q1">
+          <div class="option" onclick="sel('q1','A')"><span class="opt-letter">A</span>Publicar los resultados inmediatamente en redes sociales.</div>
+          <div class="option" onclick="sel('q1','B')"><span class="opt-letter">B</span>Replicar el experimento controlando otras variables (riego, luz, temperatura) y verificar que otros investigadores obtengan los mismos resultados.</div>
+          <div class="option" onclick="sel('q1','C')"><span class="opt-letter">C</span>Encuestar a jardineros expertos sobre su opinión.</div>
+          <div class="option" onclick="sel('q1','D')"><span class="opt-letter">D</span>Buscar en internet si alguien ya lo creyó antes.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q1','B')" id="btn-q1">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="q-text"><span class="q-num">02</span>Karl Popper propuso que una teoría científica debe ser "falsable". ¿Cuál de estas afirmaciones es un ejemplo de hipótesis falsable?</div>
+        <div class="options" id="opts-q2">
+          <div class="option" onclick="sel('q2','A')"><span class="opt-letter">A</span>"Todo sucede por alguna razón."</div>
+          <div class="option" onclick="sel('q2','B')"><span class="opt-letter">B</span>"Los seres humanos son fundamentalmente buenos o malos."</div>
+          <div class="option" onclick="sel('q2','C')"><span class="opt-letter">C</span>"Si aumenta la concentración de CO₂ en la atmósfera, la temperatura global promedio subirá."</div>
+          <div class="option" onclick="sel('q2','D')"><span class="opt-letter">D</span>"El universo tiene un propósito oculto que los humanos no pueden conocer."</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q2','C')" id="btn-q2">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="card">
+        <span class="tag tag-mc">Opción múltiple</span>
+        <div class="case-box">
+          <div class="case-box-title">📚 Contexto histórico</div>
+          Durante siglos, el modelo geocéntrico (la Tierra al centro del universo) fue aceptado ampliamente. Copérnico, Galileo y Kepler propusieron el modelo heliocéntrico, enfrentando resistencia institucional y social importante.
+        </div>
+        <div class="q-text"><span class="q-num">03</span>¿Qué nos enseña este episodio sobre la naturaleza de la ciencia?</div>
+        <div class="options" id="opts-q3">
+          <div class="option" onclick="sel('q3','A')"><span class="opt-letter">A</span>La ciencia siempre ha sido objetiva y libre de influencias externas.</div>
+          <div class="option" onclick="sel('q3','B')"><span class="opt-letter">B</span>El conocimiento científico es inmutable: una vez establecido, no cambia.</div>
+          <div class="option" onclick="sel('q3','C')"><span class="opt-letter">C</span>La ciencia es un proceso histórico y social: los paradigmas cambian cuando la evidencia y la comunidad científica así lo determinan.</div>
+          <div class="option" onclick="sel('q3','D')"><span class="opt-letter">D</span>La religión siempre obstaculiza el progreso científico.</div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="checkMC('q3','C')" id="btn-q3">Confirmar respuesta</button></div>
+        <div class="feedback-box" id="fb-q3"></div>
+      </div>
+
+      <hr class="q-divider"/>
+
+      <!-- ── PARTE II ── -->
+      <div class="section-label">
+        <div class="sl-num">II</div>
+        <div><div class="sl-title">Ciencia, sociedad y pensamiento crítico</div><div class="sl-sub">Respuesta abierta con retroalimentación IA · 2 preguntas</div></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="card">
+        <span class="tag tag-open">Respuesta abierta</span>
+        <div class="q-text"><span class="q-num">04</span>En redes sociales circula constantemente información sobre salud, vacunas, alimentación y medio ambiente. Algunas publicaciones citan "estudios científicos" para apoyar afirmaciones contradictorias. ¿Cómo distinguirías información científica confiable de pseudociencia o desinformación? Describe al menos 3 criterios que usarías.</div>
+        <textarea class="text-ans" id="ans-q4" placeholder="Piensa en la fuente, la metodología, la revisión por pares, la reproducibilidad, los conflictos de interés..."></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="submitOpen('q4')" id="btn-q4">Enviar y recibir retroalimentación</button></div>
+        <div class="feedback-box" id="fb-q4"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="card">
+        <span class="tag tag-open">Respuesta abierta</span>
+        <div class="q-text"><span class="q-num">05</span>Thomas Kuhn introdujo el concepto de "revolución científica": momentos en que la comunidad abandona un paradigma dominante por otro.<br><br>¿Puedes identificar un ejemplo actual donde crees que estamos en proceso de cambio de paradigma? (puede ser en medicina, tecnología, física, ecología, etc.). Explica por qué lo consideras un cambio de paradigma y no solo un avance incremental.</div>
+        <textarea class="text-ans" id="ans-q5" placeholder="Piensa en inteligencia artificial, cambio climático, física cuántica, microbioma, energías renovables..."></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="submitOpen('q5')" id="btn-q5">Enviar y recibir retroalimentación</button></div>
+        <div class="feedback-box" id="fb-q5"></div>
+      </div>
+
+      <div class="summary-card" id="summaryCard">
+        <h2>Actividad completada ✓</h2>
+        <div class="sum-score" id="sumScore">—</div>
+        <div class="sum-msg" id="sumMsg">—</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">Universidad <span>Politécnica</span> del Perú</div>
+  <p>Plataforma Académica Interactiva · GitHub Pages</p>
+</footer>
+
+<script>
+// ── CANVAS: Sine wave particles / orbital dots ────────────
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,t=0,nodes,connections;
+
+class Node{
+  constructor(){this.reset(true)}
+  reset(init){
+    this.x=Math.random()*W;
+    this.y=init?Math.random()*H:Math.random()*H;
+    this.baseX=this.x;this.baseY=this.y;
+    this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
+    this.r=Math.random()*1.8+.5;
+    this.alpha=Math.random()*.25+.06;
+    this.red=Math.random()<.12;
+    this.phase=Math.random()*Math.PI*2;
+  }
+  update(t){
+    this.x+=this.vx+Math.sin(t*.0008+this.phase)*.4;
+    this.y+=this.vy+Math.cos(t*.0006+this.phase)*.3;
+    if(this.x<0||this.x>W)this.vx*=-1;
+    if(this.y<0||this.y>H)this.vy*=-1;
+    this.x=Math.max(0,Math.min(W,this.x));
+    this.y=Math.max(0,Math.min(H,this.y));
+  }
+  draw(){
+    ctx.save();ctx.globalAlpha=this.alpha;
+    ctx.fillStyle=this.red?'#b01c2e':'#ffffff';
+    ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+}
+
+const DIST=130;
+function drawConnections(){
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<DIST){
+        const a=(1-d/DIST)*.06;
+        ctx.save();ctx.globalAlpha=a;
+        ctx.strokeStyle=nodes[i].red||nodes[j].red?'#b01c2e':'rgba(255,255,255,0.7)';
+        ctx.lineWidth=.5;ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.stroke();ctx.restore();
+      }
+    }
+  }
+}
+
+// Sine waves
+function drawWaves(t){
+  const waves=[
+    {amp:30,freq:.006,speed:.0008,y:.25,color:'rgba(176,28,46,0.06)'},
+    {amp:20,freq:.004,speed:.0012,y:.5,color:'rgba(255,255,255,0.04)'},
+    {amp:25,freq:.008,speed:.0006,y:.75,color:'rgba(176,28,46,0.04)'},
+  ];
+  waves.forEach(w=>{
+    ctx.save();ctx.strokeStyle=w.color;ctx.lineWidth=1;ctx.beginPath();
+    for(let x=0;x<=W;x+=4){
+      const y=H*w.y+Math.sin(x*w.freq+t*w.speed)*w.amp;
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.stroke();ctx.restore();
+  });
+}
+
+function init(){
+  W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;
+  nodes=Array.from({length:80},()=>new Node());
+}
+function animate(){
+  t++;ctx.clearRect(0,0,W,H);
+  drawWaves(t);
+  nodes.forEach(n=>{n.update(t);n.draw()});
+  drawConnections();
+  requestAnimationFrame(animate);
+}
+window.addEventListener('resize',init);init();animate();
+
+// ── QUIZ STATE ──
+const state={sel:{},answered:new Set(),correct:0,total:0,totalQ:5};
+
+function updateUI(){
+  const pct=state.answered.size/state.totalQ*100;
+  document.getElementById('quizProg').style.width=pct+'%';
+  document.getElementById('globalProg').style.width=pct+'%';
+  document.getElementById('scoreBadge').textContent=state.correct+' / '+state.total;
+  if(state.answered.size===state.totalQ)showSummary();
+}
+
+function sel(qid,letter){
+  if(state.answered.has(qid))return;
+  state.sel[qid]=letter;
+  document.querySelectorAll(`#opts-${qid} .option`).forEach((el,i)=>{el.classList.remove('selected');if(['A','B','C','D'][i]===letter)el.classList.add('selected')});
+}
+
+const EX={
+  q1:{c:"¡Exacto! La replicación y el control de variables son pilares del método científico. Una sola observación puede estar influida por factores externos (temperatura, cantidad de riego, tipo de suelo). Otros investigadores independientes deben reproducir los resultados antes de considerar una conclusión válida.",w:"El método científico exige rigor: una observación inicial genera una hipótesis, pero para establecer causalidad se necesita un experimento controlado y replicación por investigadores independientes. La opinión de expertos no reemplaza la evidencia experimental."},
+  q2:{c:"¡Correcto! Una hipótesis es falsable si existe algún experimento o dato que podría demostrar que es falsa. La afirmación sobre CO₂ y temperatura puede verificarse con mediciones reales a lo largo del tiempo. Las demás opciones son afirmaciones filosóficas o religiosas irrefutables por naturaleza.",w:"La falsabilidad de Popper significa que debe existir algún dato que, en principio, podría refutar la afirmación. Solo la opción C cumple esto: se pueden medir CO₂ y temperatura y verificar si la relación se da. Las demás son irrefutables por definición."},
+  q3:{c:"¡Muy bien! El caso Copérnico-Galileo-Kepler es el ejemplo clásico de 'revolución científica' según Thomas Kuhn: un cambio de paradigma impulsado por evidencia acumulada que el modelo anterior no podía explicar. Nos muestra que la ciencia es un proceso humano, histórico y social.",w:"Este episodio ilustra que el conocimiento científico no es eterno ni inmune al contexto cultural. La opción C es la más matizada y correcta: los paradigmas cambian gradualmente a medida que la evidencia los erosiona. No implica que la religión siempre obstaculice ni que la ciencia sea perfectamente objetiva."}
+};
+
+function checkMC(qid,correct){
+  if(!state.sel[qid]){alert('Selecciona una opción primero.');return}
+  if(state.answered.has(qid))return;
+  state.answered.add(qid);state.total++;
+  const opts=document.querySelectorAll(`#opts-${qid} .option`);
+  const L=['A','B','C','D'];const ok=state.sel[qid]===correct;
+  opts.forEach((el,i)=>{el.style.cursor='default';if(L[i]===correct)el.classList.add('correct');else if(L[i]===state.sel[qid]&&!ok)el.classList.add('incorrect')});
+  if(ok)state.correct++;
+  const fb=document.getElementById('fb-'+qid);
+  const e=EX[qid]||{c:'Correcto.',w:'Incorrecto.'};
+  fb.className=`feedback-box show ${ok?'correct-fb':'incorrect-fb'}`;
+  fb.innerHTML=`<div class="fb-label">${ok?'✓ Correcto':'✗ No exactamente'}</div>${e[ok?'c':'w']}`;
+  document.getElementById('btn-'+qid).disabled=true;updateUI();
+}
+
+const CTX={
+  q4:"El estudiante debe identificar criterios para distinguir ciencia de pseudociencia: revisión por pares, reproducibilidad, falsabilidad, fuente acreditada, conflictos de interés, consenso científico, transparencia metodológica. Evalúa la profundidad del análisis y la aplicabilidad práctica de los criterios propuestos.",
+  q5:"El estudiante identifica un cambio de paradigma actual (IA, microbioma, física cuántica, etc.) y explica por qué supera un cambio incremental: cuestiona supuestos fundamentales, redefine categorías, cambia métodos y enfoques de toda una disciplina. Valora la creatividad, el rigor conceptual y la conexión con el concepto de Kuhn."
+};
+
+async function submitOpen(qid){
+  const ans=document.getElementById('ans-'+qid).value.trim();
+  if(ans.length<30){alert('Por favor escribe una respuesta más completa.');return}
+  if(state.answered.has(qid))return;
+  state.answered.add(qid);state.total++;
+  document.getElementById('btn-'+qid).disabled=true;
+  const fb=document.getElementById('fb-'+qid);
+  fb.className='feedback-box show loading-fb';
+  fb.innerHTML='<div class="fb-label">Analizando tu respuesta...</div>Leyendo tu razonamiento, un momento...';
+
+  const sys=`Eres un docente universitario de "Cultura Científica I" en la Universidad Politécnica del Perú. Evalúas respuestas de primer año buscando desarrollar pensamiento crítico sobre la ciencia y su naturaleza.\n\nContexto: ${CTX[qid]}\n\nTu retroalimentación debe:\n1. Reconocer los puntos acertados específicos.\n2. Señalar conceptos que podría profundizar.\n3. Agregar una reflexión que extienda su pensamiento.\n4. Ser cálida, motivadora y concreta. Máximo 160 palabras.\n5. En español, segunda persona. Sin bullet points. Prosa fluida.`;
+
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:[{role:"user",content:`Respuesta del estudiante: "${ans}"`}]})});
+    const data=await res.json();
+    const text=data.content?.map(b=>b.text||'').join('')||'No se pudo obtener retroalimentación.';
+    fb.className='feedback-box show open-fb';
+    fb.innerHTML=`<div class="fb-label">💬 Retroalimentación del docente</div>${text}`;
+    state.correct+=0.5;
+  }catch(e){
+    fb.className='feedback-box show open-fb';
+    fb.innerHTML=`<div class="fb-label">Retroalimentación</div>Tu respuesta fue registrada. Conversa con tu docente sobre los conceptos clave del tema.`;
+    state.correct+=0.5;
+  }
+  updateUI();
+}
+
+function showSummary(){
+  const pct=Math.round(state.correct/state.total*100);
+  document.getElementById('sumScore').textContent=state.correct+' / '+state.total;
+  const msgs=['Es un buen comienzo. Revisa el material de la sesión y vuelve a intentar las preguntas donde tuviste dificultades.','Buen avance. Captas los conceptos centrales del método científico. Profundiza en los temas que te generaron dudas.','¡Excelente! Demuestras una comprensión sólida del método científico y el pensamiento crítico. Sigue cultivando esta actitud en tu carrera.'];
+  document.getElementById('sumMsg').textContent=msgs[pct>=80?2:pct>=60?1:0];
+  const c=document.getElementById('summaryCard');c.classList.add('show');
+  setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center'}),100);
+}
+</script>
+</body>
+</html>
